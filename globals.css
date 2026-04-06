@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to Apple-inspired educational platform colors */
+  --background: oklch(1 0 0); /* Pure white */
+  --foreground: oklch(0.205 0 0); /* Deep gray #1f2937 */
+  --card: oklch(0.97 0 0); /* Light gray #f1f5f9 */
+  --card-foreground: oklch(0.205 0 0); /* Deep gray */
+  --popover: oklch(1 0 0); /* White */
+  --popover-foreground: oklch(0.205 0 0); /* Deep gray */
+  --primary: oklch(0.205 0 0); /* Deep gray #1f2937 */
+  --primary-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.556 0 0); /* Medium gray #6b7280 */
+  --secondary-foreground: oklch(1 0 0); /* White */
+  --muted: oklch(0.97 0 0); /* Light gray #f1f5f9 */
+  --muted-foreground: oklch(0.556 0 0); /* Medium gray */
+  --accent: oklch(0.646 0.222 280.116); /* Purple #8b5cf6 */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for destructive actions */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.922 0 0); /* Light border #e5e7eb */
+  --input: oklch(0.97 0 0); /* Light gray input background */
+  --ring: oklch(0.646 0.222 280.116 / 0.5); /* Purple focus ring */
+  --chart-1: oklch(0.646 0.222 280.116); /* Purple */
+  --chart-2: oklch(0.6 0.118 84.429); /* Orange */
+  --chart-3: oklch(0.577 0.245 27.325); /* Red */
+  --chart-4: oklch(0.205 0 0); /* Deep gray */
+  --chart-5: oklch(0.556 0 0); /* Medium gray */
+  --radius: 0.5rem; /* Slightly smaller radius for cleaner look */
+  --sidebar: oklch(0.97 0 0); /* Light gray sidebar */
+  --sidebar-foreground: oklch(0.205 0 0); /* Deep gray text */
+  --sidebar-primary: oklch(0.646 0.222 280.116); /* Purple accent */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White */
+  --sidebar-accent: oklch(0.556 0 0); /* Medium gray accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.922 0 0); /* Light border */
+  --sidebar-ring: oklch(0.646 0.222 280.116 / 0.5); /* Purple focus ring */
+  --font-open-sans: "Open Sans", sans-serif;
+  --font-work-sans: "Work Sans", sans-serif;
+}
+
+.dark {
+  /* Updated dark mode colors to maintain Apple-inspired aesthetic */
+  --background: oklch(0.145 0 0); /* Dark background */
+  --foreground: oklch(0.985 0 0); /* Light text */
+  --card: oklch(0.205 0 0); /* Dark card background */
+  --card-foreground: oklch(0.985 0 0); /* Light text on cards */
+  --popover: oklch(0.205 0 0); /* Dark popover */
+  --popover-foreground: oklch(0.985 0 0); /* Light text */
+  --primary: oklch(0.985 0 0); /* Light primary in dark mode */
+  --primary-foreground: oklch(0.205 0 0); /* Dark text on light primary */
+  --secondary: oklch(0.269 0 0); /* Dark secondary */
+  --secondary-foreground: oklch(0.985 0 0); /* Light text */
+  --muted: oklch(0.269 0 0); /* Dark muted */
+  --muted-foreground: oklch(0.708 0 0); /* Medium gray text */
+  --accent: oklch(0.646 0.222 280.116); /* Purple accent (same in dark) */
+  --accent-foreground: oklch(1 0 0); /* White text on purple */
+  --destructive: oklch(0.577 0.245 27.325); /* Red destructive */
+  --destructive-foreground: oklch(1 0 0); /* White text */
+  --border: oklch(0.269 0 0); /* Dark border */
+  --input: oklch(0.269 0 0); /* Dark input background */
+  --ring: oklch(0.646 0.222 280.116 / 0.5); /* Purple focus ring */
+  --chart-1: oklch(0.646 0.222 280.116); /* Purple */
+  --chart-2: oklch(0.6 0.118 84.429); /* Orange */
+  --chart-3: oklch(0.577 0.245 27.325); /* Red */
+  --chart-4: oklch(0.985 0 0); /* Light gray in dark mode */
+  --chart-5: oklch(0.708 0 0); /* Medium gray */
+  --sidebar: oklch(0.205 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(0.985 0 0); /* Light text */
+  --sidebar-primary: oklch(0.646 0.222 280.116); /* Purple accent */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White */
+  --sidebar-accent: oklch(0.269 0 0); /* Dark accent */
+  --sidebar-accent-foreground: oklch(0.985 0 0); /* Light text */
+  --sidebar-border: oklch(0.269 0 0); /* Dark border */
+  --sidebar-ring: oklch(0.646 0.222 280.116 / 0.5); /* Purple focus ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Added custom font family variables for typography hierarchy */
+  --font-sans: var(--font-open-sans);
+  --font-heading: var(--font-work-sans);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Added typography classes for consistent heading styles */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  /* Disable color transitions during theme changes to remove dark mode animation */
+  * {
+    transition: color 0s, background-color 0s, border-color 0s, text-decoration-color 0s, fill 0s, stroke 0s !important;
+  }
+
+  /* Re-enable transitions for specific interactive elements that need them */
+  .hover-lift,
+  .hover-scale,
+  .cursor-clickable,
+  button,
+  a,
+  [role="button"] {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.2s ease-in-out !important;
+  }
+
+  /* Allow View Transitions API to work */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    height: 100%;
+    width: 100%;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+  }
+
+  /* Ensure smooth theme transitions */
+  html {
+    transition: none;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+}
+
+@layer utilities {
+  /* Cursor utilities for clickable elements */
+  .cursor-clickable {
+    cursor: pointer;
+  }
+
+  .cursor-clickable:hover {
+    cursor: pointer;
+  }
+
+  .cursor-clickable:focus {
+    cursor: pointer;
+  }
+
+  .cursor-clickable:active {
+    cursor: pointer;
+  }
+
+  .cursor-clickable:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Interactive hover effects */
+  .hover-lift {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .hover-scale {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .hover-scale:active {
+    transform: scale(0.98);
+  }
+
+  /* Theme toggler spinning animation */
+  @keyframes theme-toggle-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .theme-toggle-spin {
+    animation: theme-toggle-spin 0.7s ease-in-out;
+  }
+
+  /* Line clamp utility for testimonials */
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
